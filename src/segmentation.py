@@ -1,3 +1,9 @@
+"""Edge, point and line detection, thresholding, edge linking and Hough transform (MEM5).
+
+Cracks are DARK on bright concrete, so thresholds return True for pixels at or below T and
+line detectors respond positively to dark lines by default. Neighbourhood operations reuse
+MEM3's convolve2d (reflect-101 borders, correlation).
+"""
 import numpy as np
 
 from src.enhancement import convolve2d, gaussian_kernel
@@ -91,7 +97,7 @@ def line_detect(img, t, direction="max", polarity="dark"):
     return line_response(img, direction, polarity) >= t
 
 
-# ----------------------------------------------------------------- thresholds
+# ---------------------------------------------------------------- thresholds
 def threshold_dark(img, t):
     """Crack mask: pixels at or below t."""
     return img <= t
