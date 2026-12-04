@@ -74,7 +74,7 @@ The test split only runs when the `results-frozen` tag exists (`git fetch --tags
 
 | Bonus | Result | Evidence |
 |---|---|---|
-| Tests + CI | 157 pytest tests on every push and PR (Python 3.12, 3.13) | `.github/workflows/tests.yml` |
+| Tests + CI | 166 pytest tests on every push and PR (Python 3.12, 3.13) | `.github/workflows/tests.yml` |
 | Speed | 0.922 → 0.502 s/img (1.84×), identical masks | `bonus/optimization/` |
 | Lossless compression | RLE on masks ratio 441, Huffman on gray 1.36, exact | `bonus/compression/` |
 | Second dataset | DeepCrack test, no retuning: IoU 0.520 (trivial 0.346) | `bonus/generalization/` |

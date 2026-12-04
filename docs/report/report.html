@@ -234,13 +234,13 @@ concrete enclosed by crossing cracks into crack, and object selection keeps long
 (c&nbsp;=&nbsp;10 lets texture through, c&nbsp;=&nbsp;25 drops faint branches), and the 31-pixel block is
 several crack widths wide yet smaller than a shadow edge.</p>
 
-<p class="tcap">Table IX &middot; Final stages, parameters and the evidence behind them</p>
+<p class="tcap">Table V &middot; Final stages, parameters and the evidence behind them</p>
 <table>
 <tr><th class="l">Stage</th><th class="l">Value</th><th class="l">Why (evidence)</th></tr>
 <tr><td class="l">Working size</td><td class="l">long side 1008</td><td class="l">within noise of the best size, keeps thin cracks (Table II)</td></tr>
 <tr><td class="l">Gaussian smoothing</td><td class="l">7&times;7 (OpenCV &sigma; rule)</td><td class="l">suppresses texture; median erases thin lines (Fig. 8)</td></tr>
 <tr><td class="l">Illumination flattening</td><td class="l">Gaussian LP, D0 = 12 (2&times; padded)</td><td class="l">D0 12 vs 6/24 within noise; helps shadowed images (AB6)</td></tr>
-<tr><td class="l">Threshold</td><td class="l">adaptive mean, block 31, c 15</td><td class="l">best block and c (Table V); Otsu &minus;0.098 (AB3)</td></tr>
+<tr><td class="l">Threshold</td><td class="l">adaptive mean, block 31, c 15</td><td class="l">best block and c (Table VI); Otsu &minus;0.098 (AB3)</td></tr>
 <tr><td class="l">Edge linking</td><td class="l">gaps &le; 3 px</td><td class="l">6 px within noise; 10 px joins texture (study)</td></tr>
 <tr><td class="l">Closing</td><td class="l">disk 3</td><td class="l">disk &ge; square; larger SE within noise (Fig. 9)</td></tr>
 <tr><td class="l">Small-hole filling</td><td class="l">&le; 30 px</td><td class="l">fills pores inside wide cracks, keeps enclosed concrete</td></tr>
@@ -252,11 +252,11 @@ several crack widths wide yet smaller than a shadow edge.</p>
 <p>All runs are logged to <code>experiments/experiment_log.csv</code> (run id, date, author,
 pipeline, stage, method, parameters, seed, split, number of images, time, metric). Studies change one
 factor of a reference configuration; tuning ran in two rounds, the second starting from the best
-configuration of the first. Python 3.13, NumPy 2.5, OpenCV 5.0; 157 unit tests run in CI on
+configuration of the first. Python 3.13, NumPy 2.5, OpenCV 5.0; 166 unit tests run in CI on
 Python 3.12 and 3.13.</p>
 
 <h3>B. One-factor-at-a-time studies (tune set, 60 images)</h3>
-<p class="tcap">Table V &middot; Parameter studies (mean IoU)</p>
+<p class="tcap">Table VI &middot; Parameter studies (mean IoU)</p>
 <table>
 <tr><th class="l">Factor (owner)</th><th class="l">Values &rarr; IoU</th></tr>
 <tr><td class="l">Kernel size (MEM3)</td><td class="l">Gaussian 3/5/7: .656/.679/.671; mean 3/5/7: .671/.658/.591; median 3/5/7: .614/.574/.469; none .528</td></tr>
@@ -269,7 +269,7 @@ Python 3.12 and 3.13.</p>
 <p>Two findings shaped the design. First, the ranking of threshold methods depends on what follows:
 without morphology, Otsu on the flattened image beats the adaptive threshold (0.489 vs 0.258)
 because adaptive marks texture everywhere; inside Pipeline C, whose morphology removes that texture,
-adaptive with c&nbsp;=&nbsp;15 wins (0.671 vs 0.501). Second, edge detectors (Table V) mark both
+adaptive with c&nbsp;=&nbsp;15 wins (0.671 vs 0.501). Second, edge detectors (Table VI) mark both
 borders of a crack rather than its body and stay far below region thresholds; the plain Laplacian is
 worst because the second derivative amplifies noise. Median smoothing is the worst smoother here:
 it removes thin dark lines it treats as impulses. Round-2 differences were below the tune-set
@@ -280,7 +280,7 @@ set (0.643) than the round-2 reference (0.666), which we therefore kept.</p>
 three noise models at three levels (20 dev images). Median filtering is best for salt-and-pepper
 (36&ndash;37&nbsp;dB from 15&ndash;22&nbsp;dB); frequency low-pass filters are best for Gaussian and
 speckle noise, and the best cutoff decreases as noise increases (D0 400&rarr;200&rarr;100).</figcaption></figure>
-<p class="tcap">Table X &middot; Restoration: PSNR (dB) of selected filters (k = 3)</p>
+<p class="tcap">Table VII &middot; Restoration: PSNR (dB) of selected filters (k = 3)</p>
 <table>
 <tr><th class="l">Filter</th><th>Gauss 10</th><th>Gauss 30</th><th>S&amp;P .02</th><th>S&amp;P .10</th><th>Speckle .2</th></tr>
 <tr><td class="l">noisy input</td><td>28.1</td><td>18.7</td><td>22.3</td><td>15.3</td><td>17.6</td></tr>
@@ -300,7 +300,7 @@ a Gaussian low-pass with cutoff D0 equals a spatial Gaussian with &sigma; = P/(2
 where the spatial Gaussian wins by 0.017 IoU.</p>
 <figure class="wide"><img src="../../experiments/figures/fig_frequency_spectra.png" alt="Spectra before and after filtering"><figcaption>Fig. 6a. Noisy input (&sigma; = 20), its centred spectrum, the spectrum after a Gaussian low-pass (D0 = 100) and the filtered image: the high-frequency ring that carried the noise (and the finest texture) is removed; the crack, mostly mid frequencies, remains.</figcaption></figure>
 <figure class="wide"><img src="../../experiments/figures/fig_frequency_cutoffs.png" alt="Ideal, Butterworth and Gaussian low-pass at four cutoffs">
-<figcaption>Fig. 6. Ideal, Butterworth and Gaussian low-pass filters at D0 = 50, 100, 200, 400 on a
+<figcaption>Fig. 6b. Ideal, Butterworth and Gaussian low-pass filters at D0 = 50, 100, 200, 400 on a
 noisy crop (&sigma;&nbsp;=&nbsp;20). Small D0 blurs; the ideal filter rings next to edges (its sinc
 impulse response), Butterworth (n&nbsp;=&nbsp;2) much less and the Gaussian not at all.</figcaption></figure>
 <figure><img src="../../experiments/figures/fig_threshold_methods.png" alt="Threshold methods"><figcaption>Fig. 7. Threshold methods (MEM5) after the same smoothing and flattening, without morphology (tune set, mean &plusmn; std IoU).</figcaption></figure>
@@ -319,7 +319,7 @@ the bright background over the whole range and amplify texture; the negative tur
 a dark-crack threshold finds the background.</p>
 
 <h3>C. Ablation studies (all 321 dev images)</h3>
-<p class="tcap">Table VI &middot; Ablations of the final pipeline</p>
+<p class="tcap">Table VIII &middot; Ablations of the final pipeline</p>
 <table>
 <tr><th class="l">Change</th><th>IoU</th><th>&Delta;</th></tr>
 <tr><td class="l">Final pipeline</td><td>.6657</td><td>&mdash;</td></tr>
@@ -340,7 +340,7 @@ helps most on strongly shadowed images.</p>
 
 <h2>V. Results and Failure Analysis</h2>
 <h3>A. Held-out test set (137 images, evaluated once)</h3>
-<p class="tcap">Table VII &middot; IoU on the development and test sets</p>
+<p class="tcap">Table IX &middot; IoU on the development and test sets</p>
 <table>
 <tr><th class="l">Method</th><th>Dev (321)</th><th>Test (137)</th><th>Test min / max</th></tr>
 <tr><td class="l">Trivial baseline</td><td>.442 &plusmn; .193</td><td>.449 &plusmn; .189</td><td>.017 / .843</td></tr>
@@ -360,7 +360,7 @@ skeleton length a relative error of 18.6%, and the severity class agrees with th
 from the ground truth on 62.8% of images; errors concentrate in the narrow "moderate" band
 (1.0&ndash;1.37%). Under added Gaussian noise (three seeds per level) the dev IoU is 0.662, 0.650 and
 0.622 for &sigma;&nbsp;=&nbsp;10, 20, 30, with a standard deviation over seeds of at most 0.0007.</p>
-<p class="tcap">Table XI &middot; Severity class on the test set (rows: from GT, columns: predicted)</p>
+<p class="tcap">Table X &middot; Severity class on the test set (rows: from GT, columns: predicted)</p>
 <table>
 <tr><th></th><th>minor</th><th>moderate</th><th>severe</th></tr>
 <tr><th>minor (38)</th><td>33</td><td>5</td><td>0</td></tr>
@@ -391,7 +391,7 @@ cracks lowered IoU to 0.602 (it also catches dark background), and a stricter ob
 (area&nbsp;&ge;&nbsp;120, circularity&nbsp;&le;&nbsp;0.3) gave 0.661, so neither replaced the frozen
 pipeline. A more promising fix for the most common failure is a texture measure (local variance)
 computed before thresholding, to raise c only on rough surfaces.</p>
-<p class="tcap">Table XII &middot; Failure categories among the 20 worst test images</p>
+<p class="tcap">Table XI &middot; Failure categories among the 20 worst test images</p>
 <table>
 <tr><th class="l">Category</th><th>n</th><th class="l">Responsible stage</th><th class="l">Why</th><th class="l">Proposed fix</th></tr>
 <tr><td class="l">Rough texture / pits</td><td>9</td><td class="l">adaptive threshold, selection</td><td class="l">dark pores are below the local mean; elongated fragments pass the shape test</td><td class="l">texture-dependent c (local variance)</td></tr>
@@ -418,17 +418,17 @@ removed a 2.9&nbsp;s bottleneck. On a free Google Colab CPU (2 vCPU, Python 3.13
 neighbour correlation); every decoded output equals its input. <b>Generalization (Bonus 3):</b> the
 frozen pipeline on the 237 DeepCrack test images [3] (pavement, 544&times;384, no retuning) reaches
 IoU 0.520 against 0.346 for the trivial baseline; the drop is explained by the different scale and
-surface. <b>Tests and CI (Bonus 2):</b> 157 pytest tests, including every hand example and library
+surface. <b>Tests and CI (Bonus 2):</b> 166 pytest tests, including every hand example and library
 comparison, run on every push.</p>
 
-<p class="tcap">Table XIII &middot; Bonus results</p>
+<p class="tcap">Table XII &middot; Bonus results</p>
 <table>
 <tr><th class="l">Bonus</th><th class="l">Measurement</th><th class="l">Result</th></tr>
 <tr><td class="l">Speed (B5)</td><td class="l">final pipeline, s/img (20 dev images)</td><td class="l">0.922 &rarr; 0.502 (1.84&times;), identical masks</td></tr>
 <tr><td class="l">Speed (B5)</td><td class="l">flattening; hole filling</td><td class="l">0.621 &rarr; 0.375; 0.185 &rarr; 0.031</td></tr>
 <tr><td class="l">Compression (B4)</td><td class="l">RLE on masks; Huffman on gray</td><td class="l">ratio 440.7; 1.36 (all exact)</td></tr>
 <tr><td class="l">Generalization (B3)</td><td class="l">DeepCrack test, 237 images</td><td class="l">IoU 0.520 (trivial 0.346)</td></tr>
-<tr><td class="l">Tests / CI (B2)</td><td class="l">pytest on push and PR</td><td class="l">157 tests, Python 3.12 and 3.13</td></tr>
+<tr><td class="l">Tests / CI (B2)</td><td class="l">pytest on push and PR</td><td class="l">166 tests, Python 3.12 and 3.13</td></tr>
 <tr><td class="l">Public demo (B1)</td><td class="l">Hugging Face Static Space (Pyodide)</td><td class="l">public; 0.6&ndash;0.8&nbsp;s per photo in the browser</td></tr>
 <tr><td class="l">Colab check</td><td class="l">137 test images, free CPU</td><td class="l">2.05 min, IoU 0.6695</td></tr>
 </table>
@@ -443,7 +443,7 @@ This is a course project and not a certified inspection tool: a missed crack mus
 morphological reconstruction to recover wide cracks from their detected edges.</p>
 
 <h2>VIII. Team Contributions and AI Assistance</h2>
-<p class="tcap">Table VIII &middot; Contribution table</p>
+<p class="tcap">Table XIII &middot; Contribution table</p>
 <table>
 <tr><th>Member</th><th class="l">Work package</th><th class="l">Files</th><th class="l">Experiments</th></tr>
 <tr><td>Marwan Saber<br>(MEM1)</td><td class="l">Tech lead: architecture, integration, final pipeline</td><td class="l">pipeline, studies, study_defs, configs, verify_numpy</td><td class="l">final selection, ablations, robustness 3&times;3, test evaluation, final table</td></tr>
