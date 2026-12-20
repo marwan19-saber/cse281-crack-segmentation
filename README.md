@@ -36,7 +36,7 @@ pytest
 | MEM3 | Hassan Hisham | Enhancement | `src/enhancement.py` |
 | MEM4 | Mohamed Wageh | Restoration and frequency | `src/restoration.py`, `src/frequency.py` |
 | MEM5 | Saad Mohamed | Segmentation | `src/segmentation.py` |
-| MEM6 | Ahmed Abdelwahed | Morphology, evaluation, demo | `src/morphology.py`, `src/evaluate.py`, `src/run_pipeline.py`, `app/` |
+| MEM6 | Ahmed Abdelwahed | Morphology, evaluation, demo | `src/morphology.py`, `src/evaluate.py`, `src/run_pipeline.py`, `app/`, `bonus/deployment/` |
 
 ## Results
 
@@ -65,8 +65,11 @@ python -m src.evaluate --config configs/final_pipeline.yaml --split dev --out de
 python -m src.studies --study ablations --set dev           # any study in src/study_defs.py
 python -m src.evaluate --config configs/final_pipeline.yaml --split test --out test.csv
 python -m src.run_pipeline --image app/examples/test_249_failure_wide_crack.jpg --out out/
-python app/app.py                                           # demo (pip install -r app/requirements.txt)
+python -m bonus.deployment.build_space                      # demo page, built into out/space
+python -m http.server 8765 --directory out/space            # then open http://localhost:8765
 ```
+
+The demo is already online (link above); the last two commands run the same page locally.
 
 The test split only runs when the `results-frozen` tag exists (`git fetch --tags`).
 

@@ -721,7 +721,7 @@ worst_k(df, k=20) ; save_failure_panels(df, out_dir)
 pytest tests/test_morphology.py -q
 python -m src.evaluate --config configs/pipeline_c.yaml --split dev          # planned
 python -m src.run_pipeline --image samples/x.png --config configs/final_pipeline.yaml --out out/
-python app/app.py                                        # local demo (Gradio), planned
+python -m bonus.deployment.build_space                   # demo page (public on Hugging Face)
 git add src/morphology.py tests/test_morphology.py
 git commit -m "feat(morphology): NumPy erosion/dilation matching cv2 border convention"
 git push -u origin feature/mem6-morphology-demo   # PR reviewer: MEM5</pre>
@@ -1265,7 +1265,7 @@ GitHub Project board.</p>
   <tr><td>Robustness 3 x 3</td><td>MEM1</td><td>13</td><td class="check">&#9745;</td><td>study_robustness</td></tr>
   <tr><td>Test evaluation (once)</td><td>MEM6 + MEM1</td><td>13</td><td class="check">&#9745;</td><td>test_final.csv: .670 +/- .116</td></tr>
   <tr><td>Failure analysis (20 worst)</td><td>MEM6</td><td>13</td><td class="check">&#9745;</td><td>failure_analysis.csv, figures/failures</td></tr>
-  <tr><td>run_pipeline.py + demo</td><td>MEM6</td><td>12-13</td><td class="check">&#9745;</td><td>app/app.py (local)</td></tr>
+  <tr><td>run_pipeline.py + demo</td><td>MEM6</td><td>12-13</td><td class="check">&#9745;</td><td>public page (Hugging Face)</td></tr>
   <tr><td>B1 Deployment</td><td>MEM6</td><td>13</td><td class="check">&#9745;</td><td>static HF Space (Pyodide)</td></tr>
   <tr><td>B2 CI</td><td>MEM1</td><td>10+</td><td class="check">&#9745;</td><td>.github/workflows/tests.yml</td></tr>
   <tr><td>B3 Generalization</td><td>MEM1 + MEM6</td><td>13</td><td class="check">&#9745;</td><td>DeepCrack .520</td></tr>

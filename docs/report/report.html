@@ -407,12 +407,12 @@ fragments) and 249 (wide spalled crack: only its edges are found).</figcaption><
 <h2>VI. Deployment and Bonus Work</h2>
 <p><code>python -m src.run_pipeline --image photo.jpg</code> applies the frozen configuration
 (<code>configs/final_pipeline.yaml</code>) and writes the mask, a red overlay and a JSON file with the
-measurements, severity and time per stage; <code>app/app.py</code> is a Gradio demo that shows every
+measurements, severity and time per stage; the live demo is a web page that shows every
 stage and handles invalid files. Table&nbsp;XII summarises the bonus results. <b>Speed (Bonus 5):</b> profiling showed the FFT of the flattening
 stage and the iterative hole filling as bottlenecks; a real-input FFT (valid because the transfer
 function is symmetric) and hole filling by one background labelling reduced the time from 0.922 to
 0.502&nbsp;s per image (1.84&times;) with identical masks; vectorised object selection had already
-removed a 2.9&nbsp;s bottleneck. On a free Google Colab CPU (2 vCPU, Python 3.13, pinned versions) the 137 test images take 2.05 minutes (0.90&nbsp;s per image) with the same IoU of 0.6695, well inside the 10-minute limit. The demo is public at <code>marwan19-saber-crack-measurement.static.hf.space</code>: Gradio hosting is paid on our account, so the page runs the same <code>src/</code> code in the visitor's browser with Pyodide (Python compiled to WebAssembly).
+removed a 2.9&nbsp;s bottleneck. On a free Google Colab CPU (2 vCPU, Python 3.13, pinned versions) the 137 test images take 2.05 minutes (0.90&nbsp;s per image) with the same IoU of 0.6695, well inside the 10-minute limit. The demo is public at <code>marwan19-saber-crack-measurement.static.hf.space</code>: it runs the same <code>src/</code> code in the visitor's browser with Pyodide (Python compiled to WebAssembly).
 <b>Compression (Bonus 4):</b> run-length coding of the final masks gives a mean ratio of 441 (PNG:
 164) and canonical Huffman coding of the gray images 1.36 (PNG: 1.93, because PNG also exploits
 neighbour correlation); every decoded output equals its input. <b>Generalization (Bonus 3):</b> the
@@ -452,7 +452,7 @@ morphological reconstruction to recover wide cracks from their detected edges.</
 <tr><td>Hassan Hisham<br>(MEM3)</td><td class="l">Enhancement</td><td class="l">enhancement.py</td><td class="l">enhancement methods, kernel size</td></tr>
 <tr><td>Mohamed Wageh<br>(MEM4)</td><td class="l">Restoration, frequency, compression</td><td class="l">restoration.py, frequency.py, bonus/compression</td><td class="l">PSNR study, D0, AB2</td></tr>
 <tr><td>Saad Mohamed<br>(MEM5)</td><td class="l">Segmentation</td><td class="l">segmentation.py</td><td class="l">threshold methods, detectors, adaptive</td></tr>
-<tr><td>Ahmed Abdelwahed<br>(MEM6)</td><td class="l">Morphology, evaluation, demo</td><td class="l">morphology.py, evaluate.py, run_pipeline.py, app</td><td class="l">SE size/shape, failure analysis</td></tr>
+<tr><td>Ahmed Abdelwahed<br>(MEM6)</td><td class="l">Morphology, evaluation, demo</td><td class="l">morphology.py, evaluate.py, run_pipeline.py, demo page</td><td class="l">SE size/shape, failure analysis</td></tr>
 </table>
 <p><b>Disclosure of AI assistance.</b> We used an AI coding assistant (Claude Code) during the
 project as a helper for the planning documents, module code and unit tests, the experiment and figure scripts, the demo page, and the wording of this report and the slides. Each member is responsible for their own work package (Table&nbsp;XIII), and every number in this
